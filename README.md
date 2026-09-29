@@ -6,9 +6,9 @@
 
 **Floods the entire Overworld up to y=256 — survive an endless ocean with no dry land.**
 
-![Minecraft](https://img.shields.io/badge/Minecraft-26.2-brightgreen)
+![Minecraft](https://img.shields.io/badge/Minecraft-26.3-brightgreen)
 ![Type](https://img.shields.io/badge/type-Data%20Pack-blue)
-![Pack format](https://img.shields.io/badge/pack__format-107-orange)
+![Pack format](https://img.shields.io/badge/pack__format-121.0-orange)
 
 </div>
 
@@ -23,15 +23,17 @@ Built for boat survival, "ocean only" challenges, and hardcore runs where every 
 ### Features
 - 🌊 **Flooded world** — sea level 63 → 256, aquifers off, one uniform ocean.
 - 🏝️ **Vanilla terrain & biomes**, fully submerged.
-- 🚫 **No floating land structures** — villages, pillager outposts, witch huts, igloos, desert pyramids, jungle temples, woodland mansions and ruined portals are disabled.
+- 🚫 **No floating land structures** — villages, pillager outposts, witch huts, igloos, desert pyramids, jungle temples, woodland mansions, ruined portals and abandoned camps are disabled.
 - 🚢 **Underwater & buried structures still spawn** — shipwrecks, ocean ruins, trail ruins, ocean monuments, buried treasure, and all underground structures.
 - 🟩 **Wandering Trader sells grass blocks** (1 emerald → 4), so dirt isn't impossible in a world with no land.
 - 🏆 **Custom advancement tab "High Water"** — 20 themed advancements.
 
 ### Downloads
 Ready-to-use ZIPs are in [`dist/`](dist):
-- [`HighWater-v1.0.0.zip`](dist/HighWater-v1.0.0.zip) — advancements in **English**
-- [`HighWater-v1.0.0-uk.zip`](dist/HighWater-v1.0.0-uk.zip) — advancements in **Ukrainian**
+- [`HighWater-v1.1.0-mc26.3.zip`](dist/HighWater-v1.1.0-mc26.3.zip) — advancements in **English**
+- [`HighWater-v1.1.0-mc26.3-uk.zip`](dist/HighWater-v1.1.0-mc26.3-uk.zip) — advancements in **Ukrainian**
+
+The v1.0.0 archives remain in `dist/` for Minecraft 26.2.
 
 The unpacked sources live in [`en/`](en) and [`uk/`](uk). Pick **one** build — don't load both in the same world.
 
@@ -44,14 +46,18 @@ World-generation settings are locked in at world creation — adding the pack to
 > The advancements and the trade also work on an existing world via `/reload`; only the flooding and structure changes require a fresh world.
 
 ### Recommended seed
-New to the pack? Try seed **`-322026680007972738`** — there's a shipwreck right next to spawn to loot and get started.
+Seed **`-322026680007972738`** had a shipwreck near spawn in 26.2. Its shipwreck location has not been rechecked in 26.3.
 
 ### Tips
 - **Lava & obsidian:** with aquifers off, caves are water-filled from y=-54 up to y=256. Natural lava only exists **below y=-54** (just above bedrock). Dig down to ~y=-55, then pour water on the lava to make obsidian.
 
 ### Compatibility
-- Minecraft **26.2** (data pack format 107).
+- Minecraft Java Edition **26.3** (data pack format **121.0**).
 - Server-side / world-gen only — no client mod required. Works in vanilla and with Fabric / Sodium / Iris.
+
+For an existing High Water world, back it up, replace the old pack with the matching language build, and fully restart the world in 26.3. Already generated chunks keep their blocks. New chunks use 26.3 generation and can differ at chunk borders. Do not load both versions together.
+
+This pack preserves vanilla biome diversity, including land biomes beneath the water; it does not restrict the biome source to ocean biomes.
 
 ### Localization
 Advancement strings live in [`translations/`](translations) (`en_us.json`, `uk_ua.json`). Contributions for more languages are welcome.
@@ -67,15 +73,17 @@ Advancement strings live in [`translations/`](translations) (`en_us.json`, `uk_u
 ### Можливості
 - 🌊 **Затоплений світ** — рівень моря 63 → 256, суцільний океан.
 - 🏝️ **Ванільний рельєф і біоми**, повністю під водою.
-- 🚫 **Жодних наземних структур, що спливають** — села, застави розбійників, хатинки відьом, іглу, пустельні храми, храми в джунглях, особняки та зруйновані портали вимкнено.
+- 🚫 **Жодних наземних структур, що спливають** — села, застави розбійників, хатинки відьом, іглу, пустельні храми, храми в джунглях, особняки, зруйновані портали та покинуті табори вимкнено.
 - 🚢 **Підводні та закопані структури генеруються** — затонулі кораблі, океанські руїни, стежкові руїни, океанські монументи, закопані скарби й усі підземні структури.
 - 🟩 **Мандрівний торговець продає дерен** (1 смарагд → 4), щоб землю можна було дістати у світі без суші.
 - 🏆 **Власна вкладка досягнень «Велика вода»** — 20 тематичних досягнень.
 
 ### Завантаження
 Готові ZIP-файли — у теці [`dist/`](dist):
-- [`HighWater-v1.0.0.zip`](dist/HighWater-v1.0.0.zip) — досягнення **англійською**
-- [`HighWater-v1.0.0-uk.zip`](dist/HighWater-v1.0.0-uk.zip) — досягнення **українською**
+- [`HighWater-v1.1.0-mc26.3.zip`](dist/HighWater-v1.1.0-mc26.3.zip) — досягнення **англійською**
+- [`HighWater-v1.1.0-mc26.3-uk.zip`](dist/HighWater-v1.1.0-mc26.3-uk.zip) — досягнення **українською**
+
+Архіви v1.0.0 залишено в `dist/` для Minecraft 26.2.
 
 Розпаковані джерела — у [`en/`](en) та [`uk/`](uk). Обери **одну** збірку — не вмикай обидві в одному світі.
 
@@ -88,14 +96,18 @@ Advancement strings live in [`translations/`](translations) (`en_us.json`, `uk_u
 > Досягнення й торгівля працюють і в наявному світі через `/reload`; затоплення та зміни структур потребують нового світу.
 
 ### Рекомендований сід
-Не знаєш, з чого почати? Спробуй сід **`-322026680007972738`** — біля точки появи є затонулий корабель, який зручно обшукати на старті.
+У версії 26.2 сід **`-322026680007972738`** мав затонулий корабель біля точки появи. Розташування корабля у 26.3 ще не перевірено.
 
 ### Поради
 - **Лава та обсидіан:** з вимкненими водоносними шарами печери залиті водою від y=-54 до y=256. Природна лава є лише **нижче y=-54** (одразу над корінною породою). Копай до ~y=-55, потім вилий воду на лаву, щоб отримати обсидіан.
 
 ### Сумісність
-- Minecraft **26.2** (формат набору даних 107).
+- Minecraft Java Edition **26.3** (формат набору даних **121.0**).
 - Лише серверна частина / генерація світу — клієнтський мод не потрібен. Працює у ванілі та з Fabric / Sodium / Iris.
+
+Для наявного світу High Water зроби резервну копію, заміни старий набір збіркою тією самою мовою та повністю перезапусти світ у 26.3. Згенеровані чанки зберігають свої блоки. Нові чанки використовують генерацію 26.3 і можуть відрізнятися на межах. Не вмикай обидві версії одночасно.
+
+Набір зберігає різноманіття ванільних біомів, зокрема наземні біоми під водою; він не обмежує генерацію лише океанськими біомами.
 
 ### Локалізація
 Тексти досягнень — у теці [`translations/`](translations) (`en_us.json`, `uk_ua.json`). Переклади іншими мовами вітаються.
@@ -103,5 +115,19 @@ Advancement strings live in [`translations/`](translations) (`en_us.json`, `uk_u
 ---
 
 <div align="center">
-Made for Minecraft 26.2 · License: MIT
+Made for Minecraft 26.3 · License: MIT
 </div>
+
+## Development
+
+Build both ZIPs with `powershell -File scripts/build.ps1`.
+
+Run the integration checks with a JDK 25 and the official Minecraft 26.3 server JAR:
+
+```powershell
+powershell -File tests/validate.ps1 -JavaHome "C:\path\to\jdk-25" -ServerJar "C:\path\to\server-26.3.jar"
+```
+
+The checks load each ZIP through Minecraft's registry and resource loaders, verify all 20 advancements, compile both functions, check the custom trade and structure sets, and sample 147 base terrain columns over three seeds. They do not launch a network server or run a graphical gameplay session. Runtime files and logs stay in `.validation/`.
+
+Migration reference: [official Minecraft Java 26.3 release notes](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3).

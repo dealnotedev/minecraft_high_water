@@ -1,7 +1,9 @@
 {
   "parent": "high_water:deep_diver",
   "display": {
-    "icon": { "id": "minecraft:lava_bucket" },
+    "icon": {
+      "id": "minecraft:lava_bucket"
+    },
     "title": "Touch the Floor",
     "description": "Descend below y=-54, down to the lava.",
     "frame": "goal",
@@ -13,17 +15,19 @@
     "below_lava_line": {
       "trigger": "minecraft:location",
       "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:location": {
-                "position": { "y": { "max": -54.0 } }
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "position": {
+                "y": {
+                  "max": -54
+                }
               }
             }
           }
-        ]
+        }
       }
     }
   }

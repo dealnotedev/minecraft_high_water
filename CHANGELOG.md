@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.0 - Minecraft 26.3
+
+- Target data pack format 121.0 in both language builds.
+- Rebase Overworld noise settings on the official 26.3 definitions, retaining sea level 256 and disabled aquifers. Use the new vanilla material rules, density functions, and spawn targets to preserve ores and terrain behavior.
+- Convert advancement predicates from condition lists to typed predicates and rename the buried-treasure trigger field to `loot_tables`.
+- Disable the newly added abandoned camps alongside the existing disabled surface structures.
+- Keep all 20 advancements, the grass-block trade, and both language translations.
+- Add repeatable ZIP builds and integration checks using the official 26.3 game code.
+- Keep v1.0.0 archives for Minecraft 26.2; v1.1.0 requires 26.3.
+
+## 1.1.0 - Minecraft 26.3 (українською)
+
+- Оновлено обидві мовні збірки до формату наборів даних 121.0.
+- Параметри генерації взято з офіційної версії 26.3 зі збереженням рівня моря 256 та вимкнених водоносних шарів.
+- Оновлено предикати досягнень і поле `loot_tables` для закопаних скарбів.
+- Вимкнено нові покинуті табори разом з іншими наземними структурами.
+- Збережено всі 20 досягнень, торгівлю дерном та обидва переклади.
+- Архіви v1.0.0 для 26.2 залишено; v1.1.0 потребує 26.3.
+
 ## 1.0.0 — Initial release
 
 First release for Minecraft 26.2.

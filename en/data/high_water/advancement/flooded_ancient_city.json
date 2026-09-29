@@ -1,7 +1,9 @@
 {
   "parent": "high_water:deep_diver",
   "display": {
-    "icon": { "id": "minecraft:echo_shard" },
+    "icon": {
+      "id": "minecraft:echo_shard"
+    },
     "title": "The Sunken City",
     "description": "Find a (now flooded) Ancient City.",
     "frame": "challenge",
@@ -13,17 +15,15 @@
     "in_ancient_city": {
       "trigger": "minecraft:location",
       "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:location": {
-                "structures": "minecraft:ancient_city"
-              }
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "minecraft:ancient_city"
             }
           }
-        ]
+        }
       }
     }
   }

@@ -1,7 +1,9 @@
 {
   "parent": "high_water:root",
   "display": {
-    "icon": { "id": "minecraft:cod" },
+    "icon": {
+      "id": "minecraft:cod"
+    },
     "title": "Муркотун",
     "description": "Приручи кота.",
     "frame": "goal",
@@ -13,15 +15,13 @@
     "tamed_cat": {
       "trigger": "minecraft:tame_animal",
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "minecraft:entity_type": "minecraft:cat"
-            }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:cat"
           }
-        ]
+        }
       }
     }
   }
