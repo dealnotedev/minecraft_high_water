@@ -14,6 +14,7 @@ import net.minecraft.server.WorldLoader;
 import net.minecraft.server.packs.repository.ServerPacksSource;
 import net.minecraft.server.packs.resources.CloseableResourceManager;
 import net.minecraft.server.permissions.PermissionSet;
+import net.minecraft.tags.TagKey;
 import net.minecraft.commands.Commands;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.DataPackConfig;
@@ -78,24 +79,34 @@ public class ValidatePack {
             long advancements = loaded.data().getAdvancements().getAllAdvancements().stream()
                 .filter(a -> a.id().getNamespace().equals("high_water")).count();
             check(advancements == 20, "Expected 20 advancements, got " + advancements);
-            for (String function : List.of("setup", "tick")) {
-                check(loaded.data().getFunctionLibrary().getFunction(Identifier.parse("high_water:" + function)).isPresent(),
-                    "Function failed compilation: " + function);
+            var functions = loaded.data().getFunctionLibrary();
+            for (String tag : List.of("load", "tick")) {
+                var id = Identifier.parse("high_water:" + (tag.equals("load") ? "setup" : "tick"));
+                var entries = functions.getTag(Identifier.withDefaultNamespace(tag)).orElseThrow();
+                check(entries.stream().anyMatch(f -> f.id().equals(id)), "Missing function " + id + " in " + tag);
             }
             var trades = loaded.data().fullRegistries().lookup().lookupOrThrow(Registries.VILLAGER_TRADE);
-            check(trades.get(ResourceKey.create(Registries.VILLAGER_TRADE,
-                Identifier.parse("gi_trades:emerald_grass_block"))).isPresent(), "Missing custom trade");
+            var grassTrade = trades.getOrThrow(ResourceKey.create(Registries.VILLAGER_TRADE,
+                Identifier.parse("gi_trades:emerald_grass_block")));
+            var commonTrades = TagKey.create(Registries.VILLAGER_TRADE,
+                Identifier.withDefaultNamespace("wandering_trader/common"));
+            check(trades.getOrThrow(commonTrades).contains(grassTrade), "Grass trade missing from wandering trader");
             var preset = registries.lookupOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST)
                 .getOrThrow(ResourceKey.create(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST,
                     Identifier.withDefaultNamespace("overworld")));
             var generator = new NoiseBasedChunkGenerator(MultiNoiseBiomeSource.createFromPreset(preset), settingsHolder);
+            var height = LevelHeightAccessor.create(-64, 384);
             int columns = 0;
             for (long seed : new long[] {-322026680007972738L, 0L, 123456789L}) {
-                var random = RandomState.create(registries.lookupOrThrow(Registries.NOISE), seed, settings);
+                var random = RandomState.createForGenerator(registries.lookupOrThrow(Registries.NOISE), seed, generator, height);
                 for (int x : new int[] {-10000, -2048, -128, 0, 128, 2048, 10000}) {
                     for (int z : new int[] {-10000, -2048, -128, 0, 128, 2048, 10000}) {
-                        var column = generator.getBaseColumn(x, z, LevelHeightAccessor.create(-64, 384), random);
-                        check(column.getBlock(255).is(Blocks.WATER), "Missing water at sea surface: " + x + "," + z);
+                        var column = generator.getBaseColumn(x, z, height, random);
+                        int floor = column.findTopSolidBlockY();
+                        check(floor >= column.minBlockY() && floor < 255, "Invalid seafloor at " + x + "," + z);
+                        for (int y = Math.max(floor + 1, -54); y < 256; y++) {
+                            check(column.getBlock(y).is(Blocks.WATER), "Missing water at " + x + "," + y + "," + z);
+                        }
                         for (int y = 256; y < 320; y++) {
                             check(column.getBlock(y).isAir(), "Dry base terrain at " + x + "," + y + "," + z);
                         }

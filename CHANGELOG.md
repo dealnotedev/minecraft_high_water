@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.0 - Minecraft 26.4
+
+- Updated the English and Ukrainian builds to data pack format 129.0.
+- Matched the 26.4 Overworld settings, including the new debug labels. The vanilla material rule now supplies stone. Sea level remains at Y=256 with aquifers disabled.
+- Preserved the 20 advancements, grass-block trade and structure settings.
+- Updated the integration checks to use the 26.4 generator and verify function tags, trader offers and the water column above the seafloor.
+
+## 1.2.0 - Minecraft 26.4 (українською)
+
+- Оновлено англійську й українську збірки до формату наборів даних 129.0.
+- Оновлено налаштування генерації та назви показників налагодження для 26.4. Камінь тепер визначає ванільне правило матеріалів. Рівень моря залишається на Y=256, водоносні шари вимкнено.
+- Збережено 20 досягнень, торгівлю дерном і налаштування структур.
+- Тести використовують генератор 26.4 і перевіряють теги функцій, пропозиції торговця та шар води над дном.
+
 ## 1.1.0 - Minecraft 26.3
 
 - Target data pack format 121.0 in both language builds.

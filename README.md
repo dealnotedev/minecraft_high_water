@@ -6,9 +6,9 @@
 
 **Floods the entire Overworld up to y=256 — survive an endless ocean with no dry land.**
 
-![Minecraft](https://img.shields.io/badge/Minecraft-26.3-brightgreen)
+![Minecraft](https://img.shields.io/badge/Minecraft-26.4-brightgreen)
 ![Type](https://img.shields.io/badge/type-Data%20Pack-blue)
-![Pack format](https://img.shields.io/badge/pack__format-121.0-orange)
+![Pack format](https://img.shields.io/badge/pack__format-129.0-orange)
 
 </div>
 
@@ -29,11 +29,11 @@ Built for boat survival, "ocean only" challenges, and hardcore runs where every 
 - 🏆 **Custom advancement tab "High Water"** — 20 themed advancements.
 
 ### Downloads
-Ready-to-use ZIPs are in [`dist/`](dist):
-- [`HighWater-v1.1.0-mc26.3.zip`](dist/HighWater-v1.1.0-mc26.3.zip) — advancements in **English**
-- [`HighWater-v1.1.0-mc26.3-uk.zip`](dist/HighWater-v1.1.0-mc26.3-uk.zip) — advancements in **Ukrainian**
+Download one ZIP for Minecraft 26.4 from [`dist/`](dist).
+- [`HighWater-v1.2.0-mc26.4.zip`](dist/HighWater-v1.2.0-mc26.4.zip) (English)
+- [`HighWater-v1.2.0-mc26.4-uk.zip`](dist/HighWater-v1.2.0-mc26.4-uk.zip) (Ukrainian)
 
-The v1.0.0 archives remain in `dist/` for Minecraft 26.2.
+For Minecraft 26.3, use v1.1.0. For Minecraft 26.2, use v1.0.0. Both earlier releases are in `dist/`.
 
 The unpacked sources live in [`en/`](en) and [`uk/`](uk). Pick **one** build — don't load both in the same world.
 
@@ -46,16 +46,16 @@ World-generation settings are locked in at world creation — adding the pack to
 > The advancements and the trade also work on an existing world via `/reload`; only the flooding and structure changes require a fresh world.
 
 ### Recommended seed
-Seed **`-322026680007972738`** had a shipwreck near spawn in 26.2. Its shipwreck location has not been rechecked in 26.3.
+Seed **`-322026680007972738`** had a shipwreck near spawn in 26.2. Its shipwreck location has not been rechecked in 26.4.
 
 ### Tips
 - **Lava & obsidian:** with aquifers off, caves are water-filled from y=-54 up to y=256. Natural lava only exists **below y=-54** (just above bedrock). Dig down to ~y=-55, then pour water on the lava to make obsidian.
 
 ### Compatibility
-- Minecraft Java Edition **26.3** (data pack format **121.0**).
+- Minecraft Java Edition **26.4** (data pack format **129.0**).
 - Server-side / world-gen only — no client mod required. Works in vanilla and with Fabric / Sodium / Iris.
 
-For an existing High Water world, back it up, replace the old pack with the matching language build, and fully restart the world in 26.3. Already generated chunks keep their blocks. New chunks use 26.3 generation and can differ at chunk borders. Do not load both versions together.
+Before upgrading an existing High Water world, back it up and close it. Replace the old ZIP with the 26.4 build in the same language, then reopen the world in Minecraft 26.4. Existing chunks keep their blocks. New chunks use 26.4 generation and can differ at chunk borders.
 
 This pack preserves vanilla biome diversity, including land biomes beneath the water; it does not restrict the biome source to ocean biomes.
 
@@ -79,11 +79,11 @@ Advancement strings live in [`translations/`](translations) (`en_us.json`, `uk_u
 - 🏆 **Власна вкладка досягнень «Велика вода»** — 20 тематичних досягнень.
 
 ### Завантаження
-Готові ZIP-файли — у теці [`dist/`](dist):
-- [`HighWater-v1.1.0-mc26.3.zip`](dist/HighWater-v1.1.0-mc26.3.zip) — досягнення **англійською**
-- [`HighWater-v1.1.0-mc26.3-uk.zip`](dist/HighWater-v1.1.0-mc26.3-uk.zip) — досягнення **українською**
+Завантаж один ZIP для Minecraft 26.4 з теки [`dist/`](dist).
+- [`HighWater-v1.2.0-mc26.4.zip`](dist/HighWater-v1.2.0-mc26.4.zip) (англійською)
+- [`HighWater-v1.2.0-mc26.4-uk.zip`](dist/HighWater-v1.2.0-mc26.4-uk.zip) (українською)
 
-Архіви v1.0.0 залишено в `dist/` для Minecraft 26.2.
+Для Minecraft 26.3 використовуй v1.1.0, а для Minecraft 26.2 підійде v1.0.0. Обидві попередні версії є в `dist/`.
 
 Розпаковані джерела — у [`en/`](en) та [`uk/`](uk). Обери **одну** збірку — не вмикай обидві в одному світі.
 
@@ -96,16 +96,16 @@ Advancement strings live in [`translations/`](translations) (`en_us.json`, `uk_u
 > Досягнення й торгівля працюють і в наявному світі через `/reload`; затоплення та зміни структур потребують нового світу.
 
 ### Рекомендований сід
-У версії 26.2 сід **`-322026680007972738`** мав затонулий корабель біля точки появи. Розташування корабля у 26.3 ще не перевірено.
+У версії 26.2 сід **`-322026680007972738`** мав затонулий корабель біля точки появи. Розташування корабля у 26.4 ще не перевірено.
 
 ### Поради
 - **Лава та обсидіан:** з вимкненими водоносними шарами печери залиті водою від y=-54 до y=256. Природна лава є лише **нижче y=-54** (одразу над корінною породою). Копай до ~y=-55, потім вилий воду на лаву, щоб отримати обсидіан.
 
 ### Сумісність
-- Minecraft Java Edition **26.3** (формат набору даних **121.0**).
+- Minecraft Java Edition **26.4** (формат набору даних **129.0**).
 - Лише серверна частина / генерація світу — клієнтський мод не потрібен. Працює у ванілі та з Fabric / Sodium / Iris.
 
-Для наявного світу High Water зроби резервну копію, заміни старий набір збіркою тією самою мовою та повністю перезапусти світ у 26.3. Згенеровані чанки зберігають свої блоки. Нові чанки використовують генерацію 26.3 і можуть відрізнятися на межах. Не вмикай обидві версії одночасно.
+Перед оновленням наявного світу High Water зроби резервну копію та закрий світ. Заміни старий ZIP збіркою для 26.4 тією самою мовою й відкрий світ у Minecraft 26.4. Згенеровані чанки зберігають свої блоки. Нові чанки використовують генерацію 26.4 і можуть відрізнятися на межах.
 
 Набір зберігає різноманіття ванільних біомів, зокрема наземні біоми під водою; він не обмежує генерацію лише океанськими біомами.
 
@@ -115,19 +115,19 @@ Advancement strings live in [`translations/`](translations) (`en_us.json`, `uk_u
 ---
 
 <div align="center">
-Made for Minecraft 26.3 · License: MIT
+Made for Minecraft 26.4 · License: MIT
 </div>
 
 ## Development
 
 Build both ZIPs with `powershell -File scripts/build.ps1`.
 
-Run the integration checks with a JDK 25 and the official Minecraft 26.3 server JAR:
+Run the integration checks with JDK 25 and the official Minecraft 26.4 server JAR.
 
 ```powershell
-powershell -File tests/validate.ps1 -JavaHome "C:\path\to\jdk-25" -ServerJar "C:\path\to\server-26.3.jar"
+powershell -File tests/validate.ps1 -JavaHome "C:\path\to\jdk-25" -ServerJar "C:\path\to\server-26.4.jar"
 ```
 
-The checks load each ZIP through Minecraft's registry and resource loaders, verify all 20 advancements, compile both functions, check the custom trade and structure sets, and sample 147 base terrain columns over three seeds. They do not launch a network server or run a graphical gameplay session. Runtime files and logs stay in `.validation/`.
+The checks load each ZIP through Minecraft's registry and resource loaders. They verify that all 20 advancements load, the setup and tick functions are registered, the grass trade is in the wandering trader's common pool, and the expected structure sets are active or disabled. They sample the seafloor, water and air in 147 base terrain columns across three seeds. The checks run locally without a network server or graphical client. Runtime files and logs stay in `.validation/`.
 
-Migration reference: [official Minecraft Java 26.3 release notes](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3).
+See the [official Minecraft Java 26.4 release notes](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-4) for the data pack changes.

@@ -7,7 +7,7 @@ $dist = Join-Path $repo 'dist'
 foreach ($language in 'en', 'uk') {
     $source = Join-Path $repo $language
     $suffix = if ($language -eq 'uk') { '-uk' } else { '' }
-    $destination = Join-Path $dist "HighWater-v1.1.0-mc26.3$suffix.zip"
+    $destination = Join-Path $dist "HighWater-v1.2.0-mc26.4$suffix.zip"
     $stream = [IO.File]::Open($destination, [IO.FileMode]::Create)
     $archive = [IO.Compression.ZipArchive]::new($stream, [IO.Compression.ZipArchiveMode]::Create)
     try {

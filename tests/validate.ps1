@@ -6,13 +6,13 @@ param(
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $repo = Split-Path -Parent $PSScriptRoot
-$runtime = Join-Path $repo '.validation/runtime'
+$runtime = Join-Path $repo '.validation/runtime-26.4'
 $java = Join-Path (Resolve-Path $JavaHome).Path 'bin/java.exe'
 $javac = Join-Path (Resolve-Path $JavaHome).Path 'bin/javac.exe'
 $jarPath = (Resolve-Path $ServerJar).Path
-$expectedHash = '33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c'
+$expectedHash = '61082a6d523bb729ae1e775a0c3c74bdee576c27'
 if ((Get-FileHash $jarPath -Algorithm SHA1).Hash -ne $expectedHash) {
-    throw 'Use the unmodified official Minecraft Java Edition 26.3 server JAR.'
+    throw 'Use the unmodified official Minecraft Java Edition 26.4 server JAR.'
 }
 
 [IO.Directory]::CreateDirectory($runtime) | Out-Null
@@ -36,7 +36,7 @@ Push-Location $runtime
 try {
     & $javac -cp $classpath -d $runtime (Join-Path $PSScriptRoot 'ValidatePack.java')
     if ($LASTEXITCODE -ne 0) { throw 'Validation harness compilation failed; use JDK 25.' }
-    foreach ($pack in 'HighWater-v1.1.0-mc26.3.zip', 'HighWater-v1.1.0-mc26.3-uk.zip') {
+    foreach ($pack in 'HighWater-v1.2.0-mc26.4.zip', 'HighWater-v1.2.0-mc26.4-uk.zip') {
         & $java '-Xmx2G' '--enable-native-access=ALL-UNNAMED' -cp $classpath ValidatePack (Join-Path $repo 'dist') $pack
         if ($LASTEXITCODE -ne 0) { throw "Validation failed: $pack" }
     }
